@@ -330,3 +330,53 @@ if(d&&d[lang.toLowerCase()]){var lead=orig.match(/^\s*/)[0];var trail=orig.match
 window.addEventListener('message',function(e){var d=e&&e.data;if(d&&typeof d==='object'&&d.qrLang){applyExtra(d.qrLang);}});
 })();
 </script>
+<script>
+/*QRISE-COMPANY-DICT3-20261223: 追補辞書の再適用(▾分離とEXTRA翻訳を独立スクリプトで実行)*/
+(function(){
+function splitArrow(){
+document.querySelectorAll('.qr-drop-btn').forEach(function(b){
+var tx=b.textContent;var i=tx.indexOf('▾');
+if(i<0)return;
+var label=tx.slice(0,i).replace(/\s+$/,'');
+if(!label)return;
+b.textContent='';
+b.appendChild(document.createTextNode(label));
+var s=document.createElement('span');s.setAttribute('aria-hidden','true');s.textContent='▾';b.appendChild(s);
+});
+}
+splitArrow();
+var D3={
+"ECモールコンサル/運用代行":{"en":"EC Mall Consulting & Operations","ko":"EC몰 컨설팅/운영 대행"},
+"AI支援":{"en":"AI Support","ko":"AI 지원"},
+"Amazon・楽天・Yahoo・Qoo10の国内4大モール中心に支援する、EC運営代行・コンサルティングとWebマーケティング支援の会社です。店舗の立ち上げから広告運用、日々の運営管理まで。数字を見ながら、次の一手を一緒に決めていきます。":{"en":"We are an EC operations & consulting and web marketing support company focused on Japan's four major malls: Amazon, Rakuten, Yahoo! and Qoo10. From store launch to ad operations and daily management, we decide the next move together, guided by data.","ko":"아마존·라쿠텐·야후·Qoo10의 일본 4대 몰을 중심으로 지원하는 EC 운영 대행·컨설팅 및 웹 마케팅 지원 회사입니다. 점포 출범부터 광고 운영, 일상 운영 관리까지. 숫자를 보면서 다음 한 수를 함께 정합니다."},
+"事業内容を見る":{"en":"See Our Services","ko":"사업 내용 보기"},
+"AI営業支援を見る":{"en":"See AI Sales Support","ko":"AI 영업 지원 보기"},
+"店舗立ち上げ・戦略設計、商品ページ改善、販促企画、継続的な運営管理まで。モールごとの特性に合わせて進めます。":{"en":"From store launch and strategy design to product-page improvements, promotions and ongoing operations, tailored to each mall.","ko":"점포 출범·전략 설계, 상품 페이지 개선, 판촉 기획, 지속적인 운영 관리까지. 몰별 특성에 맞게 진행합니다."},
+"広告運用とデータ分析を軸に、集客から購入までの流れを改善します。感覚ではなく、計測した数字で判断します。":{"en":"With ad operations and data analysis at the core, we improve the flow from attracting visitors to purchase, deciding by measured numbers, not by feel.","ko":"광고 운영과 데이터 분석을 축으로, 집객부터 구매까지의 흐름을 개선합니다. 감각이 아니라 계측한 숫자로 판단합니다."},
+"n8nとAIエージェントによる営業・計測・投稿などの自動化と、AIエージェント活用の1対1レクチャーを提供しています。":{"en":"We provide automation for sales, measurement and posting with n8n and AI agents, plus one-to-one lectures on using AI agents.","ko":"n8n과 AI 에이전트를 활용한 영업·계측·게시 등의 자동화와, AI 에이전트 활용 1대1 강의를 제공합니다."},
+"Q-RISEは2025年7月に設立した、少人数で運営する会社です。規模の小さい先を意図的に取らず、一社ごとに深く入る形を選んでいます。":{"en":"Q-RISE was founded in July 2025 and is run by a small team. We deliberately avoid taking on too many clients, choosing instead to go deep with each one.","ko":"Q-RISE는 2025년 7월에 설립한, 소수 인원으로 운영하는 회사입니다. 규모가 작은 곳을 의도적으로 맡지 않고, 한 회사씩 깊이 들어가는 방식을 선택하고 있습니다."},
+"EC運用と広告運用の実務を重ねてきた代表が、戦略から日々の運用まで直接担当します。韓国語での提案・調整にも対応し、韓国企業の日本市場参入・拡大も支援しています。":{"en":"Our CEO, with hands-on experience in EC and ad operations, handles everything from strategy to daily operations directly. We also support proposals and coordination in Korean, helping Korean companies enter and grow in the Japanese market.","ko":"EC 운영과 광고 운영 실무를 쌓아온 대표가, 전략부터 일상 운영까지 직접 담당합니다. 한국어 제안·조정에도 대응하며, 한국 기업의 일본 시장 진출·확대도 지원합니다."},
+"EC運用7年／広告運用6年／韓国語 TOPIK 6級":{"en":"7 years in EC operations / 6 years in ad operations / Korean TOPIK Level 6","ko":"EC 운영 7년 / 광고 운영 6년 / 한국어 TOPIK 6급"},
+"お問い合わせフォーム":{"en":"Contact form","ko":"문의 양식"}
+};
+function apply3(lang){
+if(!lang)return;
+lang=String(lang).toUpperCase();
+if(lang==='JP')lang='JA';
+if(['JA','EN','KO'].indexOf(lang)<0)return;
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
+var nodes=[];var n;
+while((n=walker.nextNode())){nodes.push(n);}
+nodes.forEach(function(t){
+var orig=t.nodeValue;
+if(!t._qrJa){t._qrJa=orig;}
+var ja=t._qrJa.trim();
+if(lang==='JA'){t.nodeValue=t._qrJa;return;}
+var d=D3[ja];
+if(d&&d[lang.toLowerCase()]){t.nodeValue=d[lang.toLowerCase()];}
+});
+}
+window.addEventListener('message',function(e){var d=e&&e.data;if(d&&typeof d==='object'&&d.qrLang){apply3(d.qrLang);}});
+window.qrSetLang3=apply3;
+})();
+</script>
