@@ -1127,3 +1127,18 @@ document.getElementById('contactForm').addEventListener('submit', function(e){
 })();
 
 </script>
+
+<style>
+/* 2026-12-24 display fixes (A/B/C/E) - Amazon */
+#qrise-new-site p,#qrise-new-site li,#qrise-new-site h1,#qrise-new-site h2,#qrise-new-site h3,#qrise-new-site h4,#qrise-new-site td,#qrise-new-site th,#qrise-new-site .card p,#qrise-new-site .flow-body p{line-break:strict;word-break:keep-all;overflow-wrap:break-word;}
+#qrise-new-site .stat b,#qrise-new-site .hero-stat b{white-space:nowrap;}
+#qrise-new-site .flow-item{overflow:visible;}
+#qrise-new-site .flow-num{overflow:visible;flex:none;}
+@media(max-width:640px){
+#qrise-new-site .flow-item{grid-template-columns:64px 1fr!important;gap:16px!important;}
+#qrise-new-site .flow-num{font-size:44px!important;}
+#qrise-new-site .compare-table{min-width:0!important;}
+#qrise-new-site .compare-table th,#qrise-new-site .compare-table td{font-size:12px!important;padding:10px 8px!important;}
+}
+#qrise-new-site .footer{padding-bottom:140px!important;margin-bottom:0!important;}
+</style>
