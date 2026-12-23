@@ -158,3 +158,135 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body></html>
+
+<style>
+/*QRISE-COMPANY-HEADER-20261223: ヘッダーをTOPと同じ構成に揃える*/
+header .wrap{gap:18px}
+.qr-nav{display:flex;align-items:center;gap:18px;margin-left:auto}
+.qr-nav>a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.qr-drop{position:relative}
+.qr-drop-btn{background:none;border:0;color:#fff;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;padding:6px 2px;font-family:inherit}
+.qr-drop ul{position:absolute;top:calc(100% + 8px);left:0;min-width:190px;list-style:none;margin:0;padding:6px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 12px 30px rgba(2,6,23,.18);display:none;z-index:60}
+.qr-drop.open ul{display:block}
+.qr-drop ul a{display:block;padding:9px 12px;color:#0f172a;text-decoration:none;font-weight:600;font-size:14px;border-radius:6px;white-space:nowrap}
+.qr-drop ul a:hover{background:#f1f5f9}
+header .btn.small{flex-shrink:0}
+@media (max-width:768px){
+header .wrap{flex-wrap:wrap;row-gap:4px;height:auto;padding-top:8px;padding-bottom:8px}
+.qr-nav{order:3;flex:1 1 100%;justify-content:space-between;gap:2px;overflow-x:auto}
+.qr-nav>a,.qr-drop-btn{font-size:12px;padding:6px 3px;flex-shrink:0}
+header .btn.small{font-size:12px;padding:7px 10px}
+}
+</style>
+<script>
+/*QRISE-COMPANY-HEADER-TRANSLATE-20261223*/
+(function(){
+var H=document.querySelector('header .wrap');
+if(H){
+var cta=H.querySelector('a.btn.small');
+var nav=document.createElement('nav');
+nav.setAttribute('aria-label','メインナビゲーション');
+nav.className='qr-nav';
+function drop(label,items){
+var d=document.createElement('div');d.className='qr-drop';
+var b=document.createElement('button');b.type='button';b.className='qr-drop-btn';b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');b.textContent=label+' \u25BE';
+var ul=document.createElement('ul');
+items.forEach(function(it){var li=document.createElement('li');var a=document.createElement('a');a.href=it[1];a.textContent=it[0];li.appendChild(a);ul.appendChild(li);});
+d.appendChild(b);d.appendChild(ul);
+b.addEventListener('click',function(e){e.stopPropagation();var open=d.classList.contains('open');document.querySelectorAll('.qr-drop.open').forEach(function(x){x.classList.remove('open');x.querySelector('.qr-drop-btn').setAttribute('aria-expanded','false');});if(!open){d.classList.add('open');b.setAttribute('aria-expanded','true');}});
+return d;
+}
+function link(t,h){var a=document.createElement('a');a.href=h;a.textContent=t;return a;}
+nav.appendChild(link('会社紹介','https://www.q-rise.co.jp/company'));
+nav.appendChild(drop('ECモールコンサル/運用代行',[['Amazon','https://www.q-rise.co.jp/amazon'],['楽天市場','https://www.q-rise.co.jp/rakuten'],['Yahoo!ショッピング','https://www.q-rise.co.jp/yahoo'],['Qoo10','https://www.q-rise.co.jp/qoo10']]));
+nav.appendChild(drop('AI支援',[['AI導入','https://www.q-rise.co.jp/ai-automation'],['AI営業支援','https://www.q-rise.co.jp/ai-sales-support'],['AIレクチャー','https://www.q-rise.co.jp/ai-lecture']]));
+nav.appendChild(link('Web広告','https://www.q-rise.co.jp/web-ads'));
+nav.appendChild(link('FAQ','https://www.q-rise.co.jp/faq'));
+if(cta){H.insertBefore(nav,cta);}else{H.appendChild(nav);}
+document.addEventListener('click',function(){document.querySelectorAll('.qr-drop.open').forEach(function(x){x.classList.remove('open');x.querySelector('.qr-drop-btn').setAttribute('aria-expanded','false');});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.qr-drop.open').forEach(function(x){x.classList.remove('open');});}});
+}
+var DICT={
+"会社紹介":{"en":"Company","ko":"회사 소개"},
+"ECモールコンサル/運用代行":{"en":"EC Mall Consulting & Operations","ko":"EC몰 컨설팅/운영 대행"},
+"Amazon":{"en":"Amazon","ko":"아마존"},
+"楽天市場":{"en":"Rakuten","ko":"라쿠텐"},
+"Yahoo!ショッピング":{"en":"Yahoo! Shopping","ko":"야후! 쇼핑"},
+"Qoo10":{"en":"Qoo10","ko":"Qoo10"},
+"AI支援":{"en":"AI Support","ko":"AI 지원"},
+"AI導入":{"en":"AI Implementation","ko":"AI 도입"},
+"AI営業支援":{"en":"AI Sales Support","ko":"AI 영업 지원"},
+"AIレクチャー":{"en":"AI Lecture","ko":"AI 강의"},
+"Web広告":{"en":"Web Ads","ko":"웹 광고"},
+"FAQ":{"en":"FAQ","ko":"FAQ"},
+"お問い合わせ":{"en":"Contact Us","ko":"문의하기"},
+"無料相談・お問い合わせ":{"en":"Free Consultation / Contact Us","ko":"무료 상담·문의하기"},
+"COMPANY — 株式会社Q-RISE":{"en":"COMPANY — Q-RISE Inc.","ko":"COMPANY — 주식회사 Q-RISE"},
+"ECの売上を、":{"en":"Grow your EC sales","ko":"EC 매출을,"},
+"仕組みで伸ばす。":{"en":"with a system that works.","ko":"시스템으로 키우다."},
+"Q-RISEの支援領域":{"en":"What Q-RISE Supports","ko":"Q-RISE 지원 영역"},
+"EC運営代行・コンサルティング":{"en":"EC Operations & Consulting","ko":"EC 운영 대행·컨설팅"},
+"Webマーケティング・広告運用":{"en":"Web Marketing & Ad Operations","ko":"웹 마케팅·광고 운영"},
+"AI営業支援・業務自動化":{"en":"AI Sales Support & Automation","ko":"AI 영업 지원·업무 자동화"},
+"AIエージェント活用レクチャー":{"en":"AI Agent Lecture","ko":"AI 에이전트 활용 강의"},
+"事業内容":{"en":"Our Services","ko":"사업 내용"},
+"売る場所を整え、見つけてもらい、買い続けてもらう。その流れ全体を支援します。":{"en":"We support the whole flow: setting up where you sell, getting found, and keeping customers coming back.","ko":"판매할 장소를 정비하고, 발견되고, 계속 구매받도록. 그 흐름 전체를 지원합니다."},
+"Webマーケティング支援":{"en":"Web Marketing Support","ko":"웹 마케팅 지원"},
+"AI活用・業務自動化":{"en":"AI Adoption & Automation","ko":"AI 활용·업무 자동화"},
+"国内4大モール中心に支援":{"en":"Focused on Japan's four major malls","ko":"일본 4대 몰 중심 지원"},
+"Amazon・楽天・Yahoo・Qoo10。それぞれの検索・広告・販促の仕組みに合わせた運用を行います。":{"en":"Amazon, Rakuten, Yahoo! and Qoo10. We operate each mall according to its search, advertising and promotion systems.","ko":"아마존·라쿠텐·야후·Qoo10. 각 몰의 검색·광고·판촉 구조에 맞춘 운영을 합니다."},
+"検索対策・広告運用・商品ページ改善":{"en":"SEO, ad operations and product-page improvements","ko":"검색 대책·광고 운영·상품 페이지 개선"},
+"店舗運営・販促・イベント対応":{"en":"Store operations, promotions and event support","ko":"점포 운영·판촉·이벤트 대응"},
+"店舗運営・広告・販促企画":{"en":"Store operations, advertising and promotion planning","ko":"점포 운영·광고·판촉 기획"},
+"韓国ブランドの日本展開支援":{"en":"Support for Korean brands entering Japan","ko":"한국 브랜드의 일본 진출 지원"},
+"代表メッセージ":{"en":"Message from the CEO","ko":"대표 메시지"},
+"小さなチームだから、":{"en":"Because we are a small team,","ko":"작은 팀이기에,"},
+"判断が速い。":{"en":"we decide fast.","ko":"판단이 빠르다."},
+"会社概要":{"en":"Company Profile","ko":"회사 개요"},
+"株式会社Q-RISEの基本情報です。":{"en":"Basic information about Q-RISE Inc.","ko":"주식회사 Q-RISE의 기본 정보입니다."},
+"会社名":{"en":"Company name","ko":"회사명"},
+"設立":{"en":"Founded","ko":"설립"},
+"代表者":{"en":"Representative","ko":"대표자"},
+"所在地":{"en":"Address","ko":"소재지"},
+"対応モール":{"en":"Supported malls","ko":"대응 몰"},
+"株式会社Q-RISE":{"en":"Q-RISE Inc.","ko":"주식회사 Q-RISE"},
+"2025年7月":{"en":"July 2025","ko":"2025년 7월"},
+"EC運営代行・コンサルティング、Webマーケティング支援、AI活用・業務自動化支援、AI営業支援、AIエージェント活用レクチャー":{"en":"EC operations & consulting, web marketing support, AI adoption & automation support, AI sales support, AI agent lectures","ko":"EC 운영 대행·컨설팅, 웹 마케팅 지원, AI 활용·업무 자동화 지원, AI 영업 지원, AI 에이전트 활용 강의"},
+"Amazon・楽天・Yahoo・Qoo10（国内4大モール中心に支援）":{"en":"Amazon, Rakuten, Yahoo! and Qoo10 (focused on Japan's four major malls)","ko":"아마존·라쿠텐·야후·Qoo10(일본 4대 몰 중심 지원)"},
+"Q-RISEの進め方":{"en":"How Q-RISE Works","ko":"Q-RISE의 진행 방식"},
+"いきなり大きく変えません。測って、試して、効いたものを広げます。":{"en":"We don't change everything at once. We measure, try, and scale what works.","ko":"갑자기 크게 바꾸지 않습니다. 측정하고, 시도하고, 효과 있는 것을 넓힙니다."},
+"1. 現状を測る":{"en":"1. Measure the current state","ko":"1. 현황을 측정한다"},
+"売上・アクセス・広告の数字をそろえ、どこで止まっているかを切り分けます。":{"en":"We align sales, traffic and ad numbers to find where things are stuck.","ko":"매출·접속·광고 숫자를 모아 어디에서 멈추는지 가려냅니다."},
+"2. 小さく試す":{"en":"2. Try small","ko":"2. 작게 시도한다"},
+"商品ページ、広告、販促のうち、効きそうなところから手を入れます。":{"en":"We start where it is most likely to work: product pages, ads or promotions.","ko":"상품 페이지, 광고, 판촉 중 효과 있을 곳부터 손댑니다."},
+"3. 結果で判断する":{"en":"3. Decide by results","ko":"3. 결과로 판단한다"},
+"反応をデータで確認し、続けるか、変えるか、やめるかを決めます。":{"en":"We check the response in the data, then decide whether to continue, change or stop.","ko":"반응을 데이터로 확인하고 계속할지, 바꿀지, 그만둘지 정합니다."},
+"4. 仕組みにする":{"en":"4. Make it a system","ko":"4. 시스템으로 만든다"},
+"効いた施策は運用と自動化に落とし込み、続けられる形にします。":{"en":"We turn what worked into operations and automation so it can continue.","ko":"효과 있는 시책은 운영과 자동화로 만들어 계속할 수 있는 형태로 합니다."},
+"まずは、現在の状況を聞かせてください。":{"en":"First, tell us about your current situation.","ko":"먼저, 현재 상황을 들려주세요."},
+"EC運営の相談も、AI活用の相談も。自動化すべきところと、人がやるべきところを一緒に切り分けます。":{"en":"Whether it's EC operations or AI adoption, we'll help separate what to automate from what people should do.","ko":"EC 운영 상담도, AI 활용 상담도. 자동화할 부분과 사람이 할 부분을 함께 가려냅니다."},
+"株式会社Q-RISE｜EC運営代行・コンサルティング／Webマーケティング支援":{"en":"Q-RISE Inc. | EC Operations & Consulting / Web Marketing Support","ko":"주식회사 Q-RISE | EC 운영 대행·컨설팅 / 웹 마케팅 지원"}
+};
+function applyLang(lang){
+if(!lang)return;
+lang=String(lang).toUpperCase();
+if(lang==='JP')lang='JA';
+if(['JA','EN','KO'].indexOf(lang)<0)return;
+document.documentElement.lang=(lang==='JA'?'ja':lang==='EN'?'en':'ko');
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null);
+var nodes=[];var n;
+while((n=walker.nextNode())){nodes.push(n);}
+nodes.forEach(function(t){
+var orig=t.nodeValue;
+if(!t._qrJa){t._qrJa=orig;}
+var ja=t._qrJa.trim();
+if(lang==='JA'){t.nodeValue=t._qrJa;return;}
+var d=DICT[ja];
+if(d&&d[lang.toLowerCase()]){var lead=orig.match(/^\s*/)[0];var trail=orig.match(/\s*$/)[0];t.nodeValue=lead+d[lang.toLowerCase()]+trail;}
+});
+window._qrLang=lang;
+}
+window.addEventListener('message',function(e){var d=e&&e.data;if(d&&typeof d==='object'&&d.qrLang){applyLang(d.qrLang);}});
+window.qrSetLang=applyLang;
+})();
+</script>
